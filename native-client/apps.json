@@ -1,0 +1,18 @@
+{
+  "client": {
+    "appId": "cm.freshfish.client",
+    "appName": "Fresh Fish",
+    "home": "/",
+    "splashColor": "#FAFAF7",
+    "channelName": "Commandes et livraisons",
+    "channelDescription": "État de vos commandes et de vos livraisons"
+  },
+  "admin": {
+    "appId": "cm.freshfish.admin",
+    "appName": "Fresh Fish Admin",
+    "home": "/admin",
+    "splashColor": "#0F3D2C",
+    "channelName": "Commandes et alertes",
+    "channelDescription": "Nouvelles commandes, paiements et alertes de stock"
+  }
+}

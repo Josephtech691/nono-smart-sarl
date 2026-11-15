@@ -57,3 +57,20 @@ GitHub → onglet **Actions** → *Android clients* → *Run workflow*. Au bout 
 ## Limites connues
 - La connexion « Continuer avec Google » est masquée dans l'application (Google la refuse dans une WebView) ; téléphone/e-mail + mot de passe fonctionnent.
 - Si les versions `^8.0.0` des plugins Capacitor n'existent pas encore pour vous, remplacez `^8` par `^7` dans `package.json`.
+
+---
+
+# Application « Fresh Fish Admin » (privée, hors Google Play)
+
+Même projet `native-client`, autre application : identifiant `cm.freshfish.admin`, icône verte foncée, ouverture directe sur l'administration (`/admin`). Elle reprend le site admin (`npm run build:admin`) : mêmes écrans, avec en plus les notifications push (nouvelle commande, paiement, stock bas), le glisser pour rafraîchir et le bouton retour d'Android.
+
+## À faire une seule fois
+1. **Firebase** : dans le même projet, *Ajouter une application Android* avec le package `cm.freshfish.admin`. Téléchargez le nouveau `google-services.json` (il contient désormais les deux applications), refaites `base64 -w0 google-services.json` et **remplacez** la valeur du secret `GOOGLE_SERVICES_JSON_BASE64` (l'application clients continue de fonctionner avec ce fichier).
+2. Les autres secrets (clé de signature, `VITE_API_URL`) et `FRONTEND_URL` / `FIREBASE_SERVICE_ACCOUNT` sont déjà en place.
+
+## Construire et installer
+GitHub → *Actions* → **Android admin** → *Run workflow*. Récupérez `fresh-fish-admin-apk` (section *Artifacts*), décompressez-le, envoyez `fresh-fish-admin.apk` aux téléphones des administrateurs (WhatsApp, e-mail, USB) et installez-le (autoriser les sources inconnues). Pour mettre à jour : relancez le workflow, réinstallez le nouvel APK par-dessus ; les données et la connexion sont conservées.
+
+## Sécurité
+- Ne publiez pas cet APK sur un lien public ; le dépôt GitHub doit rester privé (les artefacts ne sont téléchargeables que par les personnes ayant accès au dépôt).
+- Seuls les comptes ADMIN peuvent se connecter à l'administration ; désactivez le compte d'un administrateur qui perd son téléphone.

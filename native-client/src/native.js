@@ -11,6 +11,9 @@ import { SplashScreen } from '@capacitor/splash-screen';
 import { StatusBar, Style } from '@capacitor/status-bar';
 
 const API_URL = __API_URL__; // injecté à la compilation (scripts/prepare-web.mjs)
+const HOME = __APP_HOME__; // page d'accueil de l'application (« / » clients, « /admin » administration)
+const CHANNEL_NAME = __CHANNEL_NAME__;
+const CHANNEL_DESC = __CHANNEL_DESC__;
 const TOKEN_KEY = 'fresh_fish_token'; // même clé que le site (frontend/src/utils/tokenStorage.js)
 const CHANNEL_ID = 'orders';
 const GREEN = '#0F3D2C';
@@ -171,12 +174,12 @@ function setupBackButton() {
   let lastBack = 0;
   App.addListener('backButton', () => {
     const idx = window.history.state && window.history.state.idx;
-    if (typeof idx === 'number' ? idx > 0 : window.location.pathname !== '/') {
+    if (typeof idx === 'number' ? idx > 0 : window.location.pathname !== HOME) {
       window.history.back();
       return;
     }
-    if (window.location.pathname !== '/') {
-      window.history.replaceState({}, '', '/');
+    if (window.location.pathname !== HOME) {
+      window.history.replaceState({}, '', HOME);
       window.dispatchEvent(new PopStateEvent('popstate'));
       return;
     }
@@ -277,7 +280,7 @@ async function syncDevice() {
 async function setupPush() {
   // Canal à importance maximale : bannière en haut de l'écran, son et vibration.
   await safe(() => PushNotifications.createChannel({
-    id: CHANNEL_ID, name: 'Commandes et livraisons', description: 'État de vos commandes et de vos livraisons',
+    id: CHANNEL_ID, name: CHANNEL_NAME, description: CHANNEL_DESC,
     importance: 5, visibility: 1, vibration: true, lights: true, lightColor: GREEN,
   }));
 

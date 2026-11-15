@@ -17,3 +17,6 @@ Frontend : bouton Google masqué dans l'application, pas de service worker dans 
 - Clients : bouton « Commander » (achat direct sans panier) + petite icône panier sur chaque produit et sur la fiche produit ; accueil compact avec photo en arrière-plan, produits juste après ; choix de l'emplacement sur la carte (repère déplaçable) en plus du GPS.
 - Compte : suppression par le client (profil + page /suppression-compte) ; l'admin peut activer / désactiver un compte client.
 - Admin : bouton « Valider comme livrée » (motif obligatoire, cas exceptionnel) ; correction du débordement horizontal des pages (grilles).
+
+# Application Android admin (privée)
+native-client est multi-applications (apps.json). Workflow .github/workflows/android-admin.yml -> APK signé fresh-fish-admin.apk. Voir native-client/README.md.
