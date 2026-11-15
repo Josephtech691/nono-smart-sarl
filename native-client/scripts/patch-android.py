@@ -12,6 +12,7 @@ import re
 import shutil
 import sys
 
+import os
 build = sys.argv[1] if len(sys.argv) > 1 else '1'
 version = sys.argv[2] if len(sys.argv) > 2 else '1.0.0'
 
@@ -50,6 +51,11 @@ if 'default_notification_icon' not in text:
     text = text.replace('</application>', meta + '    </application>')
 if 'POST_NOTIFICATIONS' not in text:
     text = text.replace('</manifest>', '    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n</manifest>')
+# Livreurs : localisation (y compris service au premier plan pour le suivi écran éteint)
+if os.environ.get('APP') == 'driver':
+    for perm in ('ACCESS_FINE_LOCATION', 'ACCESS_COARSE_LOCATION', 'FOREGROUND_SERVICE', 'FOREGROUND_SERVICE_LOCATION', 'WAKE_LOCK'):
+        if f'android.permission.{perm}' not in text:
+            text = text.replace('</manifest>', f'    <uses-permission android:name="android.permission.{perm}" />\n</manifest>')
 manifest.write_text(text)
 
 # 4. Version

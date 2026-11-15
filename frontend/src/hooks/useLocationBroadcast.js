@@ -16,6 +16,16 @@ const SEND_EVERY_MS = 20000;
 export default function useLocationBroadcast(active) {
   const setGps = useDriverStore((s) => s.setGps);
 
+  // Application Android : la couche native prolonge le suivi quand l'écran est éteint (voir native-client/src/tracking.js).
+  useEffect(() => {
+    window.__ffTracking = Boolean(active);
+    window.dispatchEvent(new CustomEvent('ff:tracking', { detail: { active: Boolean(active) } }));
+    return () => {
+      window.__ffTracking = false;
+      window.dispatchEvent(new CustomEvent('ff:tracking', { detail: { active: false } }));
+    };
+  }, [active]);
+
   useEffect(() => {
     if (!active) {
       setGps('idle');

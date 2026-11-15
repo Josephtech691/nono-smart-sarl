@@ -5,7 +5,8 @@
     "home": "/",
     "splashColor": "#FAFAF7",
     "channelName": "Commandes et livraisons",
-    "channelDescription": "État de vos commandes et de vos livraisons"
+    "channelDescription": "État de vos commandes et de vos livraisons",
+    "kind": "client"
   },
   "admin": {
     "appId": "cm.freshfish.admin",
@@ -13,6 +14,16 @@
     "home": "/admin",
     "splashColor": "#0F3D2C",
     "channelName": "Commandes et alertes",
-    "channelDescription": "Nouvelles commandes, paiements et alertes de stock"
+    "channelDescription": "Nouvelles commandes, paiements et alertes de stock",
+    "kind": "admin"
+  },
+  "driver": {
+    "kind": "driver",
+    "appId": "cm.freshfish.driver",
+    "appName": "Fresh Fish Livreur",
+    "home": "/livreur",
+    "splashColor": "#F5E6C8",
+    "channelName": "Livraisons",
+    "channelDescription": "Nouvelles livraisons à effectuer et changements sur vos courses"
   }
 }

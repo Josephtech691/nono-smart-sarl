@@ -9,9 +9,11 @@ import { PushNotifications } from '@capacitor/push-notifications';
 import { LocalNotifications } from '@capacitor/local-notifications';
 import { SplashScreen } from '@capacitor/splash-screen';
 import { StatusBar, Style } from '@capacitor/status-bar';
+import { setupTracking } from './tracking.js';
 
 const API_URL = __API_URL__; // injecté à la compilation (scripts/prepare-web.mjs)
 const HOME = __APP_HOME__; // page d'accueil de l'application (« / » clients, « /admin » administration)
+const APP_KIND = __APP_KIND__; // client | admin | driver
 const CHANNEL_NAME = __CHANNEL_NAME__;
 const CHANNEL_DESC = __CHANNEL_DESC__;
 const TOKEN_KEY = 'fresh_fish_token'; // même clé que le site (frontend/src/utils/tokenStorage.js)
@@ -338,6 +340,8 @@ function start() {
   setupBackButton();
   setupNetworkBanner();
   safe(setupPush);
+  // Livreurs : le partage de position continue écran éteint (service au premier plan).
+  if (APP_KIND === 'driver') safe(() => setupTracking({ apiUrl: API_URL, readAuth, toast }));
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);

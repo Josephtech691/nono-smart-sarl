@@ -20,3 +20,4 @@ Frontend : bouton Google masqué dans l'application, pas de service worker dans 
 
 # Application Android admin (privée)
 native-client est multi-applications (apps.json). Workflow .github/workflows/android-admin.yml -> APK signé fresh-fish-admin.apk. Voir native-client/README.md.
+- Application livreurs : workflow android-driver.yml, suivi GPS écran éteint (native-client/src/tracking.js).

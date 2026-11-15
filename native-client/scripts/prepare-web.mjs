@@ -43,6 +43,7 @@ await build({
   define: {
     __API_URL__: JSON.stringify(apiUrl),
     __APP_HOME__: JSON.stringify(app.home),
+    __APP_KIND__: JSON.stringify(app.kind),
     __CHANNEL_NAME__: JSON.stringify(app.channelName),
     __CHANNEL_DESC__: JSON.stringify(app.channelDescription),
   },

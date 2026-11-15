@@ -74,3 +74,22 @@ GitHub → *Actions* → **Android admin** → *Run workflow*. Récupérez `fres
 ## Sécurité
 - Ne publiez pas cet APK sur un lien public ; le dépôt GitHub doit rester privé (les artefacts ne sont téléchargeables que par les personnes ayant accès au dépôt).
 - Seuls les comptes ADMIN peuvent se connecter à l'administration ; désactivez le compte d'un administrateur qui perd son téléphone.
+
+---
+
+# Application « Fresh Fish Livreur » (privée, hors Google Play)
+
+Identifiant `cm.freshfish.driver`, icône sable, ouverture sur l'espace livreur (`/livreur`). Même site que l'espace livreur en ligne, avec : barre d'icônes en bas, notifications push (nouvelle livraison assignée, changements), glisser pour rafraîchir, bouton retour d'Android et **partage de la position GPS écran éteint**.
+
+## Suivi GPS écran éteint
+Tant qu'une livraison est « récupérée » ou « en route », un service Android au premier plan affiche la notification permanente « Livraison en cours » et envoie la position au serveur (~toutes les 15 s) : le client voit le livreur avancer même si le téléphone est verrouillé. Il s'arrête tout seul à la fin de la livraison ou à la déconnexion.
+- Au premier démarrage d'une livraison, le livreur doit **autoriser la localisation** (de préférence « Toujours » ou « Pendant l'utilisation »), sinon la carte du client ne bouge pas.
+- Conseillez aux livreurs de désactiver l'optimisation de batterie pour l'application (Réglages → Applications → Fresh Fish Livreur → Batterie → Sans restriction), surtout sur Xiaomi, Tecno, Infinix, Huawei, qui coupent les applications en arrière-plan.
+- Ce suivi repose sur le plugin communautaire `@capacitor-community/background-geolocation`, installé par le workflow. S'il empêche la construction, relancez le workflow en **décochant « background_gps »** : l'application fonctionne alors avec le suivi du site (écran allumé seulement).
+
+## À faire une seule fois
+1. **Firebase** : ajoutez une application Android avec le package `cm.freshfish.driver`, téléchargez le nouveau `google-services.json` (il contient maintenant les trois applications), refaites `base64 -w0 google-services.json` et remplacez le secret `GOOGLE_SERVICES_JSON_BASE64`.
+2. Les autres secrets sont déjà en place.
+
+## Construire et installer
+GitHub → *Actions* → **Android livreurs** → *Run workflow*. Récupérez `fresh-fish-driver-apk`, décompressez, envoyez `fresh-fish-driver.apk` aux livreurs et installez (sources inconnues autorisées). Les mises à jour s'installent par-dessus.
